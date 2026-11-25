@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "DTGrip features — what the software controls",
+  description: "DTGrip feature list: print settings, ink channel mapping, per-channel ink limits, tone curve, ICC profiles, white ink control, layout and printer tabs.",
+};
+
+const FEATURES = [
+  {
+    t: "Print settings you can save",
+    b: "A named print setting per machine, with initialize / save / delete. Set it once for your ink and fabric, then reuse it — this is what keeps color consistent between batches.",
+  },
+  {
+    t: "Ink channel mapping",
+    b: "Tell the software which cartridge holds which ink. Custom channel setup means a channel can be reassigned, which is how shops keep printing when a nozzle is dead.",
+  },
+  {
+    t: "Per-channel ink limit (1–100%)",
+    b: "C, M, Y, K and white each get their own limit. Over-limit smears, bleeds and clogs; under-limit reads grey. Plain drivers give you one global setting — this gives you the real control.",
+  },
+  {
+    t: "Tone curve, brightness and contrast",
+    b: "Curve control per channel plus brightness and contrast fields, so gradients and shadows come out printable rather than flat.",
+  },
+  {
+    t: "ICC profile handling",
+    b: "Load the profile that matches your exact ink batch and fabric, and switch it off when you want the artwork to pass through uncorrected. Profiles can be built for your own setup.",
+  },
+  {
+    t: "White ink panel",
+    b: "Density, underbase behaviour and circulation control in its own tab — white is the channel that causes most DTG problems, so it is handled separately from color.",
+  },
+  {
+    t: "Printer tab and layout",
+    b: "Queue, pass count, platen height, nozzle check and cleaning cycles from inside the app, plus cm ruler layout with the selection box showing the actual print area.",
+  },
+  {
+    t: "Windows and macOS",
+    b: "Native builds for both. If your design work happens on a Mac, this is the reason not to rent a Windows box just for rasterizing.",
+  },
+];
+
+export default function Features() {
+  return (
+    <article className="py-6 max-w-3xl">
+      <h1 className="text-3xl font-bold">What DTGrip controls</h1>
+      <p className="mt-2 text-muted-foreground">
+        Every item below is an actual panel in the application, not marketing language. See it live on the{" "}
+        <Link href="/software-simulator" className="text-primary">interactive page</Link>.
+      </p>
+      <ul className="mt-6 space-y-3">
+        {FEATURES.map((f) => (
+          <li key={f.t} className="rounded-lg border border-border bg-card p-4">
+            <p className="font-semibold">{f.t}</p>
+            <p className="mt-1 text-sm text-muted-foreground">{f.b}</p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-6 text-sm text-muted-foreground">
+        Not every feature is available for every printer — support depends on the model. Check the{" "}
+        <Link href="/supported-printers" className="text-primary">supported printers page</Link> before paying.
+      </p>
+    </article>
+  );
+}
