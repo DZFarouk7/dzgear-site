@@ -34,7 +34,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className="dark">
       <body className="min-h-screen antialiased">
         <SiteHeader />
-        <main className="mx-auto max-w-6xl px-4 py-10">{children}</main>
+        <main className="wrap py-8">{children}</main>
         <SiteFooter />
       </body>
     </html>

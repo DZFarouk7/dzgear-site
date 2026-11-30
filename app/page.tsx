@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Cpu, Layers, Printer, ShieldCheck, Zap, ArrowRight } from "lucide-react";
+import { Btn, CardGrid, Card } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "DTGrip DTG RIP Software — DZGear",
@@ -16,59 +17,71 @@ const FEATURES = [
   { icon: Cpu, title: "Windows & macOS", body: "One license, both platforms. Native builds — no Wine hacks, no Windows-only lock-in for Mac design studios." },
 ];
 
+const BROWSE = [
+  { href: "/features", label: "Features", note: "what the software controls" },
+  { href: "/guide", label: "Usage guide", note: "menus, tabs, shortcuts" },
+  { href: "/software-simulator", label: "Try the UI", note: "clickable replica" },
+  { href: "/supported-printers", label: "Supported printers", note: "driver list, check your model" },
+  { href: "/remote-setup", label: "Remote setup", note: "$10 per day" },
+  { href: "/faq", label: "FAQ", note: "license, trial, refunds" },
+  { href: "/blog", label: "Blog", note: "known issues and fixes" },
+  { href: "/contact", label: "Contact", note: "we answer within a business day" },
+];
+
 export default function Home() {
   return (
     <>
-      <section className="py-10">
-        <p className="text-sm font-semibold uppercase tracking-widest text-primary">DZGear · DTG RIP Software</p>
-        <h1 className="mt-3 text-4xl font-bold leading-tight md:text-5xl">
-          DTGrip — the RIP that gives you <span className="text-primary">full control</span> of your DTG printer
+      <section className="hero">
+        <p className="eyebrow">DZGear · DTG RIP software</p>
+        <h1 className="mt-2 text-2xl font-bold sm:text-3xl lg:text-4xl">
+          DTGrip — control every channel, every pass, every job
         </h1>
-        <p className="mt-4 max-w-2xl text-muted-foreground">
-          DTGrip converts your artwork into printable color layers and lets you control every pass,
-          every channel, and every job. Built for print shops that are tired of driver-level software
-          guessing for them. Works on Windows and macOS, one license $150, remote setup available.
+        <p className="lead mt-3">
+          DTGrip converts your artwork into printable color layers and lets you decide density, pass count
+          and white underbase. Built for shops that are tired of driver-level software guessing for them.
         </p>
-        <div className="mt-6 flex gap-3">
-          <Link href="/pricing" className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 font-semibold text-primary-foreground">
-            See pricing <ArrowRight size={16} />
-          </Link>
-          <Link href="/software-simulator" className="inline-flex items-center rounded-lg border border-border px-5 py-2.5 font-semibold hover:bg-secondary">
-            Try the interactive UI
-          </Link>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Btn href="/pricing" primary>See pricing <ArrowRight size={16} /></Btn>
+          <Btn href="/software-simulator">Try the interactive UI</Btn>
+        </div>
+        <div className="facts">
+          <p className="fact"><b>$150</b> one-time license</p>
+          <p className="fact"><b>$10/day</b> remote setup</p>
+          <p className="fact"><b>Windows + macOS</b></p>
+          <p className="fact">no subscription, no per-print fees</p>
         </div>
       </section>
 
-      <section className="grid gap-4 md:grid-cols-3">
-        {FEATURES.map((f) => (
-          <div key={f.title} className="rounded-lg border border-border bg-card p-5">
-            <f.icon className="mb-3 text-primary" size={22} />
-            <p className="font-semibold">{f.title}</p>
-            <p className="mt-2 text-sm text-muted-foreground">{f.body}</p>
-          </div>
-        ))}
-        <div className="rounded-lg border border-primary/40 bg-card p-5">
-          <p className="font-semibold">Remote setup — $10/day</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            We connect to your machine, install DTGrip, map your printer, load your ICC profile and
-            run a test print with you. No technician visit needed.
-          </p>
-          <Link href="/remote-setup" className="mt-3 inline-block text-sm font-semibold text-primary">
-            How remote setup works →
-          </Link>
+      <section className="mt-8">
+        <h2 className="text-xl font-bold">What DTGrip gives you</h2>
+        <div className="card-grid mt-3" style={{ ["--min" as string]: "300px" }}>
+          {FEATURES.map((f) => (
+            <div key={f.title} className="card">
+              <f.icon className="mb-2 text-primary" size={20} />
+              <p className="card-title">{f.title}</p>
+              <p className="card-body">{f.body}</p>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="mt-10 rounded-lg border border-border bg-card/50 p-6">
-        <h2 className="text-xl font-bold">Why RIP software matters for DTG</h2>
-        <p className="mt-3 text-sm text-muted-foreground max-w-3xl">
-          A normal printer driver flattens your image and sends it with guesswork: fixed ink limits,
-          no per-channel control, no proper white underbase management. A real RIP rasterizes each
-          color channel separately so you decide density, pass count, and linearization — that is the
-          difference between washed-out prints and shop-grade color. Read our{" "}
-          <Link href="/blog" className="text-primary">troubleshooting blog</Link> for the most common
-          DTG problems we see from real shops, or check the{" "}
-          <Link href="/faq" className="text-primary">FAQ</Link>.
+      <section className="mt-8">
+        <h2 className="text-xl font-bold">Browse</h2>
+        <div className="card-grid mt-3">
+          {BROWSE.map((b) => (
+            <Card key={b.href} href={b.href} title={b.label} body={b.note} />
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-8 card">
+        <h2 className="text-lg font-bold">Why RIP software matters for DTG</h2>
+        <p className="card-body">
+          A normal printer driver flattens your image and sends it with guesswork: fixed ink limits, no
+          per-channel control, no real white underbase management. A RIP rasterizes each color channel
+          separately so you decide density, pass count and linearization — that is the difference between
+          washed-out prints and shop-grade color. The <Link href="/blog" className="text-primary">blog</Link> covers
+          the problems shops actually hit.
         </p>
       </section>
 
