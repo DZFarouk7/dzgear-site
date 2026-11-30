@@ -25,7 +25,7 @@ export default function SupportedPrinters() {
         </p>
         <p className="mt-2 text-muted-foreground">
           Models close in release often share a driver — some shops run an off-list machine on a neighbouring
-          model's driver by disabling the unused channel. That is possible, not guaranteed, and the wrong pairing
+          model&apos;s driver by disabling the unused channel. That is possible, not guaranteed, and the wrong pairing
           can print badly or damage a head. We check the exact model before you pay.
         </p>
       </div>
