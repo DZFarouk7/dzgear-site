@@ -36,6 +36,26 @@ const FEATURES = [
     b: "Queue, pass count, platen height, nozzle check and cleaning cycles from inside the app, plus cm ruler layout with the selection box showing the actual print area.",
   },
   {
+    t: "White layer generation modes",
+    b: "Fill all area, white under every coloured pixel, gradient white, negative/positive gradient, or a spot-colour mask from a TIFF. Which one you pick decides where white exists — that is the real cause of weak underbases and white halos.",
+  },
+  {
+    t: "Nozzle check and head cleaning in the app",
+    b: "F11 prints a nozzle check, F12 runs a head cleaning. Every droplet and pass decision is pointless before you know which nozzles are alive, so these two are the first thing a session does.",
+  },
+  {
+    t: "Repeat, pattern and templates",
+    b: "Repeat X/Y with Distribute or Spacing tiles an image across the sheet, with an even-number rotate-180 pattern option. Saved templates — shirt for DTG, rectangle for DTF/UV, ellipse for round objects — keep placement the same job to job.",
+  },
+  {
+    t: "Print dialog control",
+    b: "Print colour first or white + colour in a single pass, drying time per head pass, tumbler (fewer nozzles for finer lines, at the cost of time) and copies. It shows the live limits, channels and profile before the job goes out.",
+  },
+  {
+    t: "Droplet size, speed and feed",
+    b: "Per-channel droplet sizes (mix, small, medium, large and combinations), bidirectional or single-direction printing, sheet feed for DTG and UV, roll feed for film and paper, and the wave setting that reduces banding on UV heads.",
+  },
+  {
     t: "Windows and macOS",
     b: "Native builds for both. If your design work happens on a Mac, this is the reason not to rent a Windows box just for rasterizing.",
   },
@@ -46,7 +66,9 @@ export default function Features() {
     <article className="py-6 max-w-3xl">
       <h1 className="text-3xl font-bold">What DTGrip controls</h1>
       <p className="mt-2 text-muted-foreground">
-        Every item below is an actual panel in the application, not marketing language. See it live on the{" "}
+        Every item below is an actual panel in the application, taken from the official DTGRIP V10.3 user manual —
+        not marketing language. Full walkthrough on the{" "}
+        <Link href="/guide" className="text-primary">usage guide</Link>, live on the{" "}
         <Link href="/software-simulator" className="text-primary">interactive page</Link>.
       </p>
       <ul className="mt-6 space-y-3">

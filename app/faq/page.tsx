@@ -46,6 +46,18 @@ const FAQS = [
     q: "Refunds?",
     a: "If we cannot make your printer work after a remote session, the license is refunded. No refund after successful setup — that is why we verify your model before payment.",
   },
+  {
+    q: "What ink limit should I start from?",
+    a: "About 15–20% at 1440×1440 and 25–30% at 2880×1440 as a floor, with white set higher than colour so the underbase stays dense. Adjust one channel at a time; going above these is what causes pooling and colour bleed on DTF and UV.",
+  },
+  {
+    q: "Will a higher DPI give a better print?",
+    a: "No. Higher resolution does not add detail — it adds passes per row, so the job takes longer. Density comes from the ink limit. Use the DPI closest to your artwork and fix thin prints on the ink limit panel.",
+  },
+  {
+    q: "Does the software need a USB key during printing?",
+    a: "The licence runs from a key that has to stay present for the whole session — pulling it mid-job is a common cause of a job failing at the print step. If we activate without a physical key, that is stated in writing before payment.",
+  },
 ];
 
 export default function FAQ() {

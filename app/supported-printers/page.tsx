@@ -17,6 +17,20 @@ export default function SupportedPrinters() {
       </p>
 
       <div className="mt-6 rounded-lg border border-border bg-card p-4 text-sm">
+        <p className="font-semibold">Models covered by the current driver set</p>
+        <p className="mt-2 text-muted-foreground">
+          Epson EcoTank L800/L805, L1800 (RIP BOOST driver, up to 40% faster), ET-8500, ET-8550; Stylus Photo
+          1390, 1400, XP-15000, R1900, R2000, R2400, R2880, R3000; Stylus Pro 3000, 3880/3885, 4000, 4880/4890,
+          4900, 7800, 7880, 7890, 7900; SureColor P400, P600, P800, P5000, P6000.
+        </p>
+        <p className="mt-2 text-muted-foreground">
+          Models close in release often share a driver — some shops run an off-list machine on a neighbouring
+          model's driver by disabling the unused channel. That is possible, not guaranteed, and the wrong pairing
+          can print badly or damage a head. We check the exact model before you pay.
+        </p>
+      </div>
+
+      <div className="mt-6 rounded-lg border border-border bg-card p-4 text-sm">
         <p className="font-semibold">Before you buy, send us:</p>
         <ul className="mt-2 list-disc pl-5 text-muted-foreground">
           <li>Exact printer model (not just the series)</li>

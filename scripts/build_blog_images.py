@@ -30,6 +30,12 @@ MOTIFS = {
     "dtg-rip-on-mac-workflow": "layout",
     "command-error-white-empty": "error",
     "dongle-driver-conflicts": "dongle",
+    "ink-limit-vs-dpi": "counter",
+    "oversized-image-files-crash": "error",
+    "white-layer-generation-modes": "droplet",
+    "print-order-and-drying-time": "queue",
+    "saved-settings-per-machine": "layout",
+    "dont-raise-droplet-size-to-fix-a-clog": "nozzle",
 }
 
 

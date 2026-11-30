@@ -21,6 +21,7 @@ export function SiteFooter() {
             <li><Link href="/faq" className="hover:text-foreground">FAQ</Link></li>
             <li><Link href="/software-simulator" className="hover:text-foreground">Interactive UI Demo</Link></li>
             <li><Link href="/blog" className="hover:text-foreground">Blog &amp; Troubleshooting</Link></li>
+            <li><Link href="/guide" className="hover:text-foreground">Usage Guide</Link></li>
           </ul>
         </div>
         <div>
