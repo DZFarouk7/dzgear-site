@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb, pageMeta } from "@/components/seo";
 
-export const metadata: Metadata = {
-  title: "Supported printers — DTGrip",
-  description: "DTGrip works with Epson-based DTG machines and converted printers over USB or network. Send your exact model to confirm support before buying.",
-};
+const CRUMBS = [{ name: "Home", url: "/" }, { name: "Supported printers", url: "/supported-printers" }];
+
+export const metadata = pageMeta(
+  "Supported printers — DTGrip",
+  "DTGrip works with Epson-based DTG machines and converted printers over USB or network. Send your exact model to confirm support before buying.",
+  "/supported-printers",
+);
 
 export default function SupportedPrinters() {
   return (
     <article>
-      <p className="eyebrow">Supported printers</p>
-      <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Which machines work</h1>
-      <p className="lead mt-2">
+      <Breadcrumb items={CRUMBS} />
+      <header className="page-head mt-3">
+        <p className="eyebrow">Supported printers</p>
+        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Which machines work</h1>
+        <p className="lead mt-2">
         DTGrip runs on Epson-based DTG machines and converted printers, over USB or the network print port
         (raw 9100). Support is decided by the model and the driver, not the brand — so confirm your exact
         machine before paying.
       </p>
+      </header>
 
       <div className="mt-6 card">
         <p className="card-title">Models covered by the current driver set</p>

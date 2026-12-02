@@ -1,104 +1,78 @@
 import Link from "next/link";
-import type { Metadata } from "next";
-import { Cpu, Layers, Printer, ShieldCheck, Zap, ArrowRight } from "lucide-react";
-import { Btn, CardGrid, Card } from "@/components/ui";
+import { Breadcrumb, JsonLd, BASE, DEFAULT_OG, pageMeta } from "@/components/seo";
+import { CardGrid, Card } from "@/components/ui";
 
-export const metadata: Metadata = {
-  title: "DTGrip DTG RIP Software — DZGear",
-  description:
-    "DTGrip: professional DTG RIP software for Windows and macOS. Color layers, white ink underbase control, ICC profiles, job queue, printer management. $150 license with optional remote setup.",
+export const metadata = pageMeta(
+  "DTGrip DTG & DTF RIP Software",
+  "DTGrip RIP software for direct-to-garment and DTF printing: per-channel ink limits, colour curves, white ink settings, printer profiles, nozzle checks. $150 license, Windows and macOS.",
+  "/",
+);
+
+const APP = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "DTGrip",
+  applicationCategory: "DesignTool",
+  operatingSystem: "Windows, macOS",
+  offers: {
+    "@type": "Offer",
+    price: "150",
+    priceCurrency: "USD",
+    url: `${BASE}/pricing`,
+    seller: { "@type": "Organization", name: "DZGear" },
+  },
 };
 
 const FEATURES = [
-  { icon: Layers, title: "Full color-layer control", body: "Per-channel density, ink limits and linearization for CMYK and white — the settings cheap drivers never expose." },
-  { icon: Zap, title: "Fast RIP engine", body: "Jobs rasterize in seconds, even large artwork at 300 DPI. Batch queue keeps production moving." },
-  { icon: Printer, title: "Printer management", body: "Queue control, nozzle check workflows, head cleaning cycles and pass-count tuning from inside the app." },
-  { icon: ShieldCheck, title: "ICC profile support", body: "Load the right profile for your ink and fabric so screen color matches the print, batch after batch." },
-  { icon: Cpu, title: "Windows & macOS", body: "One license, both platforms. Native builds — no Wine hacks, no Windows-only lock-in for Mac design studios." },
-];
-
-const BROWSE = [
-  { href: "/features", label: "Features", note: "what the software controls" },
-  { href: "/guide", label: "Usage guide", note: "menus, tabs, shortcuts" },
-  { href: "/software-simulator", label: "Try the UI", note: "clickable replica" },
-  { href: "/supported-printers", label: "Supported printers", note: "driver list, check your model" },
-  { href: "/remote-setup", label: "Remote setup", note: "$10 per day" },
-  { href: "/faq", label: "FAQ", note: "license, trial, refunds" },
-  { href: "/blog", label: "Blog", note: "known issues and fixes" },
-  { href: "/contact", label: "Contact", note: "we answer within a business day" },
+  { t: "Per-channel ink limits", b: "Set C, M, Y, K and white separately, so the white underbase stays predictable on dark fabric.", h: "/features" },
+  { t: "Colour curves and ICC", b: "Adjust the curve per output, load the ICC profile for your ink batch, and pick an intent.", h: "/features" },
+  { t: "White ink settings", b: "Density, generation mode and circulation, with a preview underbase before the run.", h: "/features" },
+  { t: "Printer diagnostics", b: "Nozzle check, head cleaning, status read and waste-ink counter, from inside the RIP.", h: "/guide" },
+  { t: "Layout and repeat", b: "Print area, placement, pattern repeat for panels and rolls, cm rulers.", h: "/features" },
+  { t: "Troubleshooting that works", b: "Real failure paths: clogs, command errors, driver conflicts, oversized files.", h: "/blog" },
 ];
 
 export default function Home() {
   return (
-    <>
-      <section className="hero">
-        <p className="eyebrow">DZGear · DTG RIP software</p>
-        <h1 className="mt-2 text-2xl font-bold sm:text-3xl lg:text-4xl">
-          DTGrip — control every channel, every pass, every job
-        </h1>
-        <p className="lead mt-3">
-          DTGrip converts your artwork into printable color layers and lets you decide density, pass count
-          and white underbase. Built for shops that are tired of driver-level software guessing for them.
+    <article>
+      <Breadcrumb items={[{ name: "Home", url: "/" }]} />
+      <JsonLd data={APP} />
+
+      <section className="hero mt-4">
+        <p className="eyebrow">DTGrip &mdash; DTG &amp; DTF RIP</p>
+        <h1 className="mt-2 font-bold">RIP that gives you control over ink, not just the file</h1>
+        <p className="lead mt-2">
+          DTGrip sits between your artwork and the printer: per-channel ink limits, colour curves, white
+          underbase settings and printer profiles. DZGear sells the license and supports the setup.
         </p>
-        <div className="mt-4 flex flex-wrap gap-3">
-          <Btn href="/pricing" primary>See pricing <ArrowRight size={16} /></Btn>
-          <Btn href="/software-simulator">Try the interactive UI</Btn>
-        </div>
         <div className="facts">
-          <p className="fact"><b>$150</b> one-time license</p>
-          <p className="fact"><b>$10/day</b> remote setup</p>
-          <p className="fact"><b>Windows + macOS</b></p>
-          <p className="fact">no subscription, no per-print fees</p>
+          <span className="fact"><b>$150</b> one-time license</span>
+          <span className="fact">Windows &amp; macOS</span>
+          <span className="fact">DTG, DTF, UV</span>
+        </div>
+        <div className="cta">
+          <Link href="/pricing" className="btn btn-primary">See pricing</Link>
+          <Link href="/software-simulator" className="btn">Try the interactive UI</Link>
         </div>
       </section>
 
-      <section className="mt-8">
-        <h2 className="text-xl font-bold">What DTGrip gives you</h2>
-        <div className="card-grid mt-3" style={{ ["--min" as string]: "300px" }}>
-          {FEATURES.map((f) => (
-            <div key={f.title} className="card">
-              <f.icon className="mb-2 text-primary" size={20} />
-              <p className="card-title">{f.title}</p>
-              <p className="card-body">{f.body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      <CardGrid>
+        {FEATURES.map((f) => <Card key={f.t} title={f.t} body={f.b} href={f.h} />)}
+      </CardGrid>
 
-      <section className="mt-8">
-        <h2 className="text-xl font-bold">Browse</h2>
-        <div className="card-grid mt-3">
-          {BROWSE.map((b) => (
-            <Card key={b.href} href={b.href} title={b.label} body={b.note} />
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-8 card">
-        <h2 className="text-lg font-bold">Why RIP software matters for DTG</h2>
+      <section className="card mt-5">
+        <p className="card-title">Why shops need a RIP</p>
         <p className="card-body">
-          A normal printer driver flattens your image and sends it with guesswork: fixed ink limits, no
-          per-channel control, no real white underbase management. A RIP rasterizes each color channel
-          separately so you decide density, pass count and linearization — that is the difference between
-          washed-out prints and shop-grade color. The <Link href="/blog" className="text-primary">blog</Link> covers
-          the problems shops actually hit.
+          A printer driver cannot hold a raster it has to rasterize itself. DTGrip converts EPS, PS, PDF,
+          TIFF, BMP, JPG, PNG and PSD into the exact ink data your machine receives, per channel, at the DPI
+          you picked. That is where banding, missing white and colour drift usually get fixed.
+        </p>
+        <p className="card-body mt-2">
+          <Link href="/blog" className="text-primary">Read the troubleshooting blog</Link> &mdash; white ink clogs,
+          banding, command errors, waste counter overflow, ICC mismatches, oversized files, driver conflicts,
+          settings saved per machine.
         </p>
       </section>
-
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            name: "DTGrip",
-            applicationCategory: "DesignSoftware",
-            operatingSystem: "Windows, macOS",
-            offers: { "@type": "Offer", price: "150", priceCurrency: "USD", url: "https://dzgear.com/pricing" },
-            publisher: { "@type": "Organization", name: "DZGear", url: "https://dzgear.com" },
-          }),
-        }}
-      />
-    </>
+    </article>
   );
 }

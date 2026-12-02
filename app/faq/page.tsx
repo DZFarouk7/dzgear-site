@@ -1,18 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb, pageMeta } from "@/components/seo";
 
-export const metadata: Metadata = {
-  title: "FAQ — DTGrip",
-  description: "DTGrip FAQ: license, trial, printers supported, white ink control, ICC profiles, Windows and macOS, remote setup, refunds.",
-};
+const CRUMBS = [{ name: "Home", url: "/" }, { name: "FAQ", url: "/faq" }];
+
+export const metadata = pageMeta(
+  "FAQ — DTGrip",
+  "DTGrip FAQ: license price, trial, printers supported, white ink control, ICC profiles, Windows and macOS, included support, refunds.",
+  "/faq",
+);
 
 const FAQS = [
   { q: "What exactly does DTGrip do that a printer driver does not?", a: "A printer driver flattens your artwork and sends it with fixed defaults. DTGrip rasterizes each color channel separately so you control ink limits, per-channel density, linearization, pass count and the white underbase. That is where shop-grade color comes from." },
   { q: "Which printers does DTGrip support?", a: "Most DTG machines using standard Epson-style print protocols over USB or network, plus converted printers. Support depends on model, not brand, so send us your exact model on the contact page before buying — if we cannot support it, we tell you before payment." },
   { q: "Does it work on both Windows and macOS?", a: "Yes. One license covers both. Native builds, not a Windows emulator. Note that macOS network printing must use the raw printing port (9100), and you must pick one color-management layer (macOS or the RIP, not both)." },
   { q: "Is there a trial?", a: "Yes — a limited trial is available through the contact page. It runs a small number of jobs so you can verify your printer is supported and the queue works before paying." },
-  { q: "Do I need ICC profiles?", a: "You need the right profile for your specific ink batch and fabric. We supply the base profiles for supported printers, and remote setup includes matching and linearizing the profile on your machine." },
-  { q: "What does remote setup include?", a: "A remote session on your machine: we install DTGrip, map your printer, load the correct profile, set white channel mapping and pass count, and print a full test with you before the session closes. $10 per day, usually one day is enough." },
+  { q: "Do I need ICC profiles?", a: "You need the right profile for your specific ink batch and fabric. We supply the base profiles for supported printers, and support includes matching and linearizing the profile on your machine." },
+  { q: "Is setup included in the price?", a: "Yes. Support is included with the $150 license at no extra charge: we install it with you, map the printer, load the right profile, set white channel mapping and pass count, and print a full test before the session closes. No setup fee, no hourly rate." },
   { q: "Can I move my license to another computer?", a: "Yes, between your own machines. Deauthorize the old machine through the contact page and we release the license. Transfers to a different business are not allowed." },
   { q: "Why does my white ink keep clogging?", a: "White pigment is heavier and settles when the printer sits idle. Daily circulation, a nozzle check before every session, and a small end-of-day test print prevent most clogs. See our white ink article in the blog." },
   { q: "What is a waste ink counter and when do I need a reset?", a: "The printer counts ink sent to the waste pad and enters service mode when the counter hits the limit, even if the pad is fine. DTGrip reads status and counters directly over the control channel. Some models require a service key for reset, which is sold separately." },
@@ -25,9 +29,12 @@ const FAQS = [
 export default function FAQ() {
   return (
     <article>
-      <p className="eyebrow">FAQ</p>
-      <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Frequently asked questions</h1>
-      <p className="lead mt-2">{FAQS.length} answers, no filler. If your question is not here, the contact page answers it within a business day.</p>
+      <Breadcrumb items={CRUMBS} />
+      <header className="page-head mt-3">
+        <p className="eyebrow">FAQ</p>
+        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">Frequently asked questions</h1>
+        <p className="lead mt-2">{FAQS.length} answers, no filler. If your question is not here, the contact page answers it within a business day.</p>
+      </header>
 
       <div className="mt-6 grid gap-3">
         {FAQS.map((f, i) => (

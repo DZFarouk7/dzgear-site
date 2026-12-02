@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb, pageMeta } from "@/components/seo";
 
-export const metadata: Metadata = {
-  title: "DTGrip features — what the software controls",
-  description: "DTGrip feature list: print settings, ink channel mapping, per-channel ink limits, tone curve, ICC profiles, white ink control, layout and printer tabs.",
-};
+const CRUMBS = [{ name: "Home", url: "/" }, { name: "DTGrip features", url: "/features" }];
+
+export const metadata = pageMeta(
+  "DTGrip features — what the software controls",
+  "DTGrip feature list: print settings, ink channel mapping, per-channel ink limits, tone curve, ICC profiles, white ink control, layout and printer tabs.",
+  "/features",
+);
 
 const FEATURES = [
   { t: "Print settings you can save", b: "A named print setting per machine, with initialize / save / delete. Set it once for your ink and fabric, then reuse it — this is what keeps color consistent between batches." },
@@ -25,14 +29,17 @@ const FEATURES = [
 export default function Features() {
   return (
     <article>
-      <p className="eyebrow">Features</p>
-      <h1 className="mt-2 text-2xl font-bold sm:text-3xl">What DTGrip controls</h1>
-      <p className="lead mt-2">
+      <Breadcrumb items={CRUMBS} />
+      <header className="page-head mt-3">
+        <p className="eyebrow">Features</p>
+        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">What DTGrip controls</h1>
+        <p className="lead mt-2">
         Every item below is an actual panel in the application, taken from the official DTGRIP V10.3 user
         manual — not marketing language. Full walkthrough on the{" "}
         <Link href="/guide" className="text-primary">usage guide</Link>, live on the{" "}
         <Link href="/software-simulator" className="text-primary">interactive page</Link>.
       </p>
+      </header>
 
       <div className="card-grid mt-6" style={{ ["--min" as string]: "300px" }}>
         {FEATURES.map((f) => (

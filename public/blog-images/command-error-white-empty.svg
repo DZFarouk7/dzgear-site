@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
   <rect width="640" height="240" rx="12" fill="#12161b"/>
-  <rect x="366" y="46" width="238" height="148" rx="10" fill="#1a2026"/>
+  <rect x="404" y="46" width="200" height="148" rx="10" fill="#1a2026"/>
   <text x="34" y="42" font-family="Arial, sans-serif" font-size="14" fill="#2f7ed8">DTGrip · troubleshooting</text>
-  <text x="34" y="62" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#e9e5df">“Command error – white</text><text x="34" y="89" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#e9e5df">empty”: the fix that</text><text x="34" y="116" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#e9e5df">actually works</text>
+  <text x="34" y="62" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#e9e5df">“Command error – white empty”:</text><text x="34" y="94" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#e9e5df">the fix that actually works</text>
   <text x="34" y="212" font-family="Arial, sans-serif" font-size="13" fill="#2f7ed8">dzgear.com</text>
-  <g transform="translate(380,60) scale(0.72)"><polygon points="125,10 175,95 75,95" fill="#2f7ed8"/><rect x="120" y="40" width="10" height="32" fill="#12161b"/><circle cx="125" cy="82" r="6" fill="#12161b"/></g>
+  <g transform="translate(430,66) scale(0.62)"><polygon points="125,10 175,95 75,95" fill="#2f7ed8"/><rect x="120" y="40" width="10" height="32" fill="#12161b"/><circle cx="125" cy="82" r="6" fill="#12161b"/></g>
 </svg>

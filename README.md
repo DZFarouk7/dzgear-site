@@ -5,8 +5,8 @@ client-shop template and stripped to a clean marketing shell.
 
 ## Pages
 - `/` landing
-- `/pricing` — $150 license, $10/day remote setup
-- `/remote-setup` — remote printer setup process
+- `/pricing` — $150 one-time license, support included
+- `/pricing` — $150 one-time license, support included
 - `/software-simulator` — interactive UI demo mirroring the real app panels
 - `/faq` — with FAQPage JSON-LD
 - `/blog` + `/blog/<slug>` — known software and hardware issues from real shop troubleshooting

@@ -24,4 +24,4 @@ Most DTG RIP software is Windows-only, which is a real problem for design studio
 4. Print a small test page, then read printer status from the Printer tab
 5. Run the nozzle check from inside the app, not from System Settings
 
-Remote setup on a Mac is the same price as Windows: $10/day.
+DTGrip runs the same way on macOS: load the ICC profile for your ink batch, keep the DPI at the value your head expects, and let support check the channel mapping.

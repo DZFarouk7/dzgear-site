@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
   <rect width="640" height="240" rx="12" fill="#12161b"/>
-  <rect x="366" y="46" width="238" height="148" rx="10" fill="#1a2026"/>
+  <rect x="404" y="46" width="200" height="148" rx="10" fill="#1a2026"/>
   <text x="34" y="42" font-family="Arial, sans-serif" font-size="14" fill="#2f7ed8">DTGrip · troubleshooting</text>
-  <text x="34" y="62" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#e9e5df">Print order, drying time</text><text x="34" y="89" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="#e9e5df">and the tumbler setting</text>
+  <text x="34" y="62" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#e9e5df">Print order, drying time and</text><text x="34" y="94" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#e9e5df">the tumbler setting</text>
   <text x="34" y="212" font-family="Arial, sans-serif" font-size="13" fill="#2f7ed8">dzgear.com</text>
-  <g transform="translate(380,60) scale(0.72)"><rect x="0" y="6" width="250" height="18" rx="4" fill="#1a2026" stroke="#39434d"/><rect x="0" y="32" width="250" height="18" rx="4" fill="#1a2026" stroke="#2f7ed8"/><rect x="0" y="58" width="250" height="18" rx="4" fill="#1a2026" stroke="#39434d"/><rect x="0" y="84" width="250" height="18" rx="4" fill="#1a2026" stroke="#39434d"/></g>
+  <g transform="translate(430,66) scale(0.62)"><rect x="0" y="6" width="250" height="18" rx="4" fill="#1a2026" stroke="#39434d"/><rect x="0" y="32" width="250" height="18" rx="4" fill="#1a2026" stroke="#2f7ed8"/><rect x="0" y="58" width="250" height="18" rx="4" fill="#1a2026" stroke="#39434d"/><rect x="0" y="84" width="250" height="18" rx="4" fill="#1a2026" stroke="#39434d"/></g>
 </svg>

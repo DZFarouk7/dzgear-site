@@ -1,32 +1,30 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { getPosts } from "@/lib/content";
+import { Breadcrumb, pageMeta } from "@/components/seo";
 
-export const metadata: Metadata = {
-  title: "Blog — DTG troubleshooting and known issues",
-  description:
-    "Practical DTG printing troubleshooting from DZGear: white ink clogging, banding, ICC profiles, failed jobs, waste ink counters, macOS workflow.",
-};
+export const metadata = pageMeta(
+  "DTGrip troubleshooting blog",
+  "Practical fixes for DTG and DTF RIP problems: white ink clogs, banding, command errors, ICC profile mismatch, jobs stuck in the queue, oversized files, driver conflicts.",
+  "/blog",
+);
 
-export default function BlogIndex() {
+export default function Blog() {
   const posts = getPosts();
   return (
     <article>
-      <h1 className="text-2xl font-bold sm:text-3xl">Blog &amp; troubleshooting</h1>
-      <p className="lead mt-2">
-        Real problems DTG shops hit, and the fixes that hold. {posts.length} articles, each on a setting the
-        software controls directly.
-      </p>
-      <div className="card-grid mt-6" style={{ ["--min" as string]: "320px" }}>
-        {posts.map((p) => (
-          <Link key={p.slug} href={`/blog/${p.slug}`} className="card">
-            <img src={p.image} width={640} height={240} alt={`Feature image for ${p.title}`} className="mb-3 w-full rounded-md" />
-            <p className="card-title">{p.title}</p>
-            <p className="card-body">{p.excerpt}</p>
-            <p className="mt-3 flex flex-wrap gap-2">
-              <span className="chip">{p.date}</span>
-              {p.tags.map((t) => <span key={t} className="chip">{t}</span>)}
-            </p>
+      <Breadcrumb items={[{ name: "Home", url: "/" }, { name: "Blog", url: "/blog" }]} />
+      <header className="page-head mt-3">
+        <h1 className="font-bold">Troubleshooting blog</h1>
+        <p className="lead mt-2">{posts.length} posts from real shop problems: settings, ink, queue, drivers, colour.</p>
+      </header>
+
+      <div className="card-grid mt-5">
+        {posts.map((post) => (
+          <Link key={post.slug} href={`/blog/${post.slug}`} className="card">
+            <img src={post.image} alt={`${post.title} — DTGrip troubleshooting diagram`} width="640" height="240" className="mb-3 rounded-md border border-border" />
+            <p className="card-title">{post.title}</p>
+            <p className="card-body">{post.excerpt}</p>
+            <p className="mt-3 flex flex-wrap gap-1">{post.tags.map((t) => <span key={t} className="chip">{t}</span>)}</p>
           </Link>
         ))}
       </div>

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Breadcrumb, pageMeta } from "@/components/seo";
 
-export const metadata: Metadata = {
-  title: "DTGrip usage guide — menus, tabs and shortcuts",
-  description:
-    "Working guide to the DTGrip interface: Layout, Printer, Color and White tabs, file menu shortcuts, nozzle check, print dialog, templates and saved settings.",
-};
+const CRUMBS = [{ name: "Home", url: "/" }, { name: "Usage guide", url: "/guide" }];
+
+export const metadata = pageMeta(
+  "DTGrip usage guide — menus, tabs and shortcuts",
+  "DZGear — DTGrip RIP software for DTG and DTF shops.",
+  "/guide",
+);
 
 const SECTIONS = [
   { h: "The four settings tabs", p: "Everything meaningful happens in the settings panel: Layout (placement, paper size, repeat, pattern), Printer (driver, port, resolutions, feeding, speed, droplet size), Color (print setting, ink channel map, ink limits, curves, ICC) and White (layer generation, black handling, white channels, layer offset). Settings apply per open image.", link: "/features" },
@@ -20,13 +23,16 @@ const SECTIONS = [
 export default function GuidePage() {
   return (
     <article>
-      <p className="eyebrow">Usage guide</p>
-      <h1 className="mt-2 text-2xl font-bold sm:text-3xl">How the interface works</h1>
-      <p className="lead mt-2">
+      <Breadcrumb items={CRUMBS} />
+      <header className="page-head mt-3">
+        <p className="eyebrow">Usage guide</p>
+        <h1 className="mt-2 text-2xl font-bold sm:text-3xl">How the interface works</h1>
+        <p className="lead mt-2">
         A working summary for shop use, following the official DTGRIP V10.3 user manual. DTGRIP is a
         registered trademark of Acrorip; DZGear is a reseller and support service. The same layout is
         playable on the <Link href="/software-simulator" className="text-primary">interactive page</Link>.
       </p>
+      </header>
 
       <nav className="toc mt-5" aria-label="Guide sections">
         {SECTIONS.map((s, i) => (
@@ -56,7 +62,7 @@ export default function GuidePage() {
         </ul>
         <p className="mt-3 text-sm text-muted-foreground">
           Getting this configured on your machine is part of{" "}
-          <Link href="/remote-setup" className="text-primary">remote setup</Link> — $10 per day, usually one day.
+          <Link href="/contact" className="text-primary">contact us</Link> and we set it up with you on your machine, included with the license.
         </p>
       </div>
     </article>

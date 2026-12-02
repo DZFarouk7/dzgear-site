@@ -1,71 +1,62 @@
-import Link from "next/link";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import Link from "next/link";
+import Markdown from "react-markdown";
 import { getPosts } from "@/lib/content";
-
-export function generateStaticParams() {
-  return getPosts().map((p) => ({ slug: p.slug }));
-}
+import { Breadcrumb, JsonLd, BASE, pageMeta } from "@/components/seo";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPosts().find((p) => p.slug === slug);
-  return {
-    title: post ? post.title : "Blog",
-    description: post?.excerpt,
-    openGraph: post
-      ? {
-          title: post.title,
-          description: post.excerpt,
-          url: `https://dzgear.com/blog/${post.slug}`,
-          images: [`https://dzgear.com${post.image}`],
-        }
-      : undefined,
-  };
+  if (!post) return {};
+  return pageMeta(post.title, post.excerpt, `/blog/${post.slug}`, `/opengraph/${post.slug}.png`, "article");
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const posts = getPosts();
   const post = posts.find((p) => p.slug === slug);
-  if (!post) {
-    return (
-      <article className="card">
-        <p className="card-title">Post not found</p>
-        <p className="card-body"><Link href="/blog" className="text-primary">Back to the blog index</Link></p>
-      </article>
-    );
-  }
+  if (!post) notFound();
 
-  const related = posts.filter((p) => p.slug !== post.slug && p.tags.some((t) => post.tags.includes(t))).slice(0, 3);
+  const related = posts.filter((p) => p.slug !== post.slug).slice(0, 4);
+  const crumbs = [{ name: "Home", url: "/" }, { name: "Blog", url: "/blog" }, { name: post.title, url: `/blog/${post.slug}` }];
 
   return (
     <article>
-      <p className="eyebrow">Blog</p>
-      <h1 className="mt-2 text-2xl font-bold sm:text-3xl">{post.title}</h1>
-      <p className="mt-3 flex flex-wrap gap-2">
-        <span className="chip">{post.date}</span>
-        {post.tags.map((t) => <span key={t} className="chip">{t}</span>)}
+      <Breadcrumb items={crumbs} />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.excerpt,
+        image: `${BASE}/opengraph/${post.slug}.png`,
+        datePublished: post.date,
+        author: { "@type": "Organization", name: "DZGear" },
+        publisher: { "@type": "Organization", name: "DZGear", url: BASE },
+        mainEntityOfPage: `${BASE}/blog/${post.slug}`,
+        keywords: post.tags.join(", "),
+      }} />
+
+      <header className="page-head mt-3">
+        <p className="eyebrow">Blog &middot; {post.date}</p>
+        <h1 className="mt-2 font-bold">{post.title}</h1>
+        <p className="mt-2 flex flex-wrap justify-center gap-1">{post.tags.map((t) => <span key={t} className="chip">{t}</span>)}</p>
+      </header>
+
+      <img src={post.image} alt={`${post.title} — DTGrip troubleshooting diagram`} width="640" height="240" className="mt-5 rounded-lg border border-border" />
+
+      <div className="article prose prose-neutral prose-invert mt-5">
+        <Markdown>{post.body.replace(/^\s*#\s+[^\n]*\n+/, "")}</Markdown>
+      </div>
+
+      <p className="article mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
+        Need this checked on your machine? Send the printer model, ink and fabric through the{" "}
+        <Link href="/contact" className="text-primary">contact page</Link> — support is included with the license, no setup fee.
       </p>
-      <img src={post.image} width={640} height={240} alt={`Feature image for ${post.title}`} className="mt-4 w-full rounded-lg" />
-
-      <div className="mt-5 prose prose-neutral prose-invert max-w-none">
-        <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.body}</ReactMarkdown>
-      </div>
-
-      <div className="mt-6 card">
-        <p className="card-title">Need this fixed on your machine?</p>
-        <p className="card-body">
-          Send the job file and the exact error text through the{" "}
-          <Link href="/contact" className="text-primary">contact page</Link>. Remote setup is $10 per day,
-          usually one day. Include your printer model — support depends on it.
-        </p>
-      </div>
 
       {related.length > 0 && (
-        <div className="mt-6">
-          <h2 className="text-lg font-bold">Related</h2>
+        <>
+          <h2 className="mt-6 text-center text-lg font-semibold">Related posts</h2>
           <div className="card-grid mt-3">
             {related.map((p) => (
               <Link key={p.slug} href={`/blog/${p.slug}`} className="card">
@@ -74,7 +65,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
               </Link>
             ))}
           </div>
-        </div>
+        </>
       )}
     </article>
   );

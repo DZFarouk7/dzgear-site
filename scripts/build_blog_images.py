@@ -120,19 +120,19 @@ def wrap(title: str, width: int = 26, lines: int = 3) -> list[str]:
 
 
 def build_svg(title: str, slug: str) -> str:
-    lines = wrap(title, width=26)
+    lines = wrap(title, width=30, lines=3)
     text = "".join(
-        f'<text x="34" y="{62 + i * 27}" font-family="Arial, sans-serif" font-size="20" '
+        f'<text x="34" y="{62 + i * 32}" font-family="Arial, sans-serif" font-size="24" '
         f'font-weight="bold" fill="{INK}">{l}</text>'
         for i, l in enumerate(lines)
     )
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240">
   <rect width="640" height="240" rx="12" fill="{BG}"/>
-  <rect x="366" y="46" width="238" height="148" rx="10" fill="{PANEL}"/>
+  <rect x="404" y="46" width="200" height="148" rx="10" fill="{PANEL}"/>
   <text x="34" y="42" font-family="Arial, sans-serif" font-size="14" fill="{ACCENT}">DTGrip · troubleshooting</text>
   {text}
   <text x="34" y="212" font-family="Arial, sans-serif" font-size="13" fill="{ACCENT}">dzgear.com</text>
-  <g transform="translate(380,60) scale(0.72)">{motif_svg(MOTIFS[slug])}</g>
+  <g transform="translate(430,66) scale(0.62)">{motif_svg(MOTIFS[slug])}</g>
 </svg>
 '''
 
@@ -150,16 +150,17 @@ def main() -> None:
         svg = build_svg(title, slug)
         (SVG_DIR / f"{slug}.svg").write_text(svg, encoding="utf-8")
         try:
-            from PIL import Image, ImageDraw
+            from PIL import Image, ImageDraw, ImageFont
 
             # PNG social preview: same layout as the SVG, drawn with PIL primitives
             # (no SVG renderer available on this host).
+            FONT = ImageFont.truetype("arialbd.ttf", 24)
             img = Image.new("RGB", (640, 240), HEX(BG))
             d = ImageDraw.Draw(img)
-            d.rectangle([366, 46, 604, 194], fill=HEX(PANEL))
+            d.rectangle([404, 46, 604, 194], fill=HEX(PANEL))
             d.text((34, 34), "DTGrip · troubleshooting", fill=HEX(ACCENT))
-            for i, line in enumerate(wrap(title, width=26)):
-                d.text((34, 60 + i * 26), line, fill=HEX(INK))
+            for i, line in enumerate(wrap(title, width=30, lines=3)):
+                d.text((34, 58 + i * 32), line, fill=HEX(INK), font=FONT)
             d.text((34, 206), "dzgear.com", fill=HEX(ACCENT))
             motif_png(d, MOTIFS[slug], 380, 60)
             img.save(PNG_DIR / f"{slug}.png")
