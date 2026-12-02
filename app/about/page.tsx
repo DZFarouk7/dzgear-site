@@ -20,8 +20,8 @@ export default function AboutPage() {
       <div className="mt-5 grid gap-3">
         <div className="card">
           <p className="card-body">
-            DZGear sells DTGrip, the RIP software DTG shops use to put a print file through a converted
-            printer. It is sold as a one-time license — <strong>$150</strong> — for Windows and macOS, with
+            DZGear (written DZ Gear, DZ Designs or DZ Custom depending on who is searching) sells DTGrip, the DTG RIP
+            software shops use to put a print file through a converted Epson printer. It is sold as a one-time license — <strong>$150</strong> — for Windows and macOS, with
             with free email support, plus a hands-on remote service at <strong>$50 per hour</strong> when you want
             someone working on your machine to get the printer, ink channel and colour settings right.
           </p>

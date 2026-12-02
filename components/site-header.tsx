@@ -2,6 +2,7 @@ import Link from "next/link";
 
 const NAV = [
   { href: "/", label: "Home" },
+  { href: "/dtg-rip-software", label: "DTG RIP software" },
   { href: "/features", label: "Features" },
   { href: "/guide", label: "Guide" },
   { href: "/blog", label: "Blog" },

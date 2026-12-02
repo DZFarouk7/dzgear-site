@@ -5,7 +5,7 @@ const BASE = "https://dzgear.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  const statics = ["", "/pricing", "/features", "/guide", "/supported-printers", "/software-simulator",
+  const statics = ["", "/dtg-rip-software", "/pricing", "/features", "/guide", "/supported-printers", "/software-simulator",
     "/blog", "/faq", "/remote-setup", "/reviews", "/image-credits", "/contact", "/about", "/privacy", "/terms"];
   return [
     ...statics.map((p) => ({

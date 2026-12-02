@@ -5,8 +5,8 @@ import { Reveal } from "@/components/reveal";
 import { PhotoSlider } from "@/components/photo-slider";
 
 export const metadata = pageMeta(
-  "DTGrip DTG & DTF RIP Software",
-  "DTGrip RIP software for direct-to-garment and DTF printing: per-channel ink limits, colour curves, white ink settings, printer profiles, nozzle checks. $150 license, Windows and macOS.",
+  "DTGrip — DTG RIP software for Epson printers | DZGear",
+  "DTGrip (DTG RIP 10.5) RIP software for Epson-based DTG and DTF printing: per-channel ink limits, colour curves, ICC profiles, white layer modes, network print port. $150 license from DZ Gear, remote setup $50/hour.",
   "/",
 );
 
@@ -27,6 +27,7 @@ const APP = {
 };
 
 const FEATURES = [
+  { t: "DTG RIP software — DTGrip 10.5", b: "The full RIP window for Epson DTG and DTF machines, in one page: ink limits, curves, profiles, white modes.", h: "/dtg-rip-software" },
   { t: "Per-channel ink limits", b: "Set C, M, Y, K and white separately, so the white underbase stays predictable on dark fabric.", h: "/features" },
   { t: "Colour curves and ICC", b: "Adjust the curve per output, load the ICC profile for your ink batch, and pick an intent.", h: "/features" },
   { t: "White ink settings", b: "Density, generation mode and circulation, with a preview underbase before the run.", h: "/features" },
