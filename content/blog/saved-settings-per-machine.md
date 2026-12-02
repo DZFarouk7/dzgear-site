@@ -17,3 +17,5 @@ Three places hold saved sets:
 One habit worth building: open the app **with no image loaded**, configure the printer model, port, resolutions and droplet sizes, then close. Those become the defaults applied to every job you open afterwards, so you are not re-picking the printer for each file.
 
 Print the same artwork twice with a saved setting and with a fresh one, and the difference is not colour — it is that the fresh one silently carries different defaults.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

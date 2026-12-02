@@ -23,3 +23,5 @@ Color inconsistency between prints is almost always a RIP/profile issue, not a h
 4. **White underbase quality.** CMYK on a weak white layer reads dull no matter how good the profile is.
 
 DTGrip keeps the profile, ink limits and linearization in one place so you can see what is actually applied to each job instead of guessing through driver menus.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

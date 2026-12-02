@@ -27,3 +27,5 @@ When a job errors out or prints without a white layer, the software side is ofte
 5. Test print a simple pattern before returning to production
 
 If none of that fixes it, send us the job file and the exact error text through the contact page — most cases are a queue setting we can walk you through remotely.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

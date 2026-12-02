@@ -39,6 +39,7 @@ const ORG = {
   "@type": "Organization",
   name: "DZGear",
   url: BASE,
+  logo: `${BASE}/logo.png`,
   contactPoint: {
     "@type": "ContactPoint",
     email: "designzonegear@gmail.com",

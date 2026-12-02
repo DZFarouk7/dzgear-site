@@ -21,3 +21,5 @@ Two failures that come from getting the order wrong:
 - **Pooling and colour bleed on DTF and UV** — too much ink. As volume rises on the surface, ink migrates inside the print, colours blend, and the white layer starts mixing with the colour layer underneath. That is why the manual recommends the lowest values that still give a dense layer.
 
 If a print looks thin and you "fix" it by jumping to the highest DPI, you have bought print time, not density. Fix it on the ink limit panel instead, and re-check the limit every time you change resolution — that is the link most shops miss.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

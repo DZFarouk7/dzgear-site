@@ -33,3 +33,5 @@ will spend the next hour chasing a color change you caused yourself.
 A RIP cannot unclog a physical nozzle, and cleaning a printhead will not correct a misconfigured queue.
 Half of the time spent on this error is wasted because shops assume it is hardware. Confirm the software
 side first: channel mapping, copies, and the queue. Then, and only then, run a nozzle check.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

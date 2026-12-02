@@ -18,3 +18,5 @@ This is one of the most common "my printer stopped working" calls we get, and it
 3. **Reduce waste generation**: fewer unnecessary cleaning cycles, correct ink limits, proper nozzle check routine. Most waste comes from over-cleaning, not printing.
 
 DTGrip reads printer status, fatal codes and waste-ink counters directly over the printer's standard control channel (USB or network), and resets counters from inside the app. On some models this requires a service key; where the model needs one, we tell you before the session starts — see the pricing page.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

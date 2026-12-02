@@ -16,3 +16,5 @@ Using large droplets **because a nozzle is blocked** is the bad version of the s
 4. Then choose droplet size for quality: **Mix** or **Small + Medium** for colour keeps the most detail; large is where white coverage or low-detail artwork needs it.
 
 Detail and droplet size trade against each other directly: the bigger the droplet, the less fine detail survives, so photo work suffers first. If a shop is running Large on colour to get around a clog, the print quality loss and the head risk are both real, and neither is fixed by the setting.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

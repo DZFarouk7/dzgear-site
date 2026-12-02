@@ -1,15 +1,17 @@
+import type { Metadata } from "next";
 import { PaymentResult } from "@/components/payment-result";
-import { Breadcrumb, pageMeta } from "@/components/seo";
+import { Breadcrumb } from "@/components/seo";
 
 const CRUMBS = [{ name: "Home", url: "/" }, { name: "Payment", url: "/payment/success" }];
 
 export const dynamic = "force-dynamic";
 
-export const metadata = pageMeta(
-  "Payment result",
-  "PayPal payment result for a DTGrip license bought from DZGear.",
-  "/payment/success",
-);
+export const metadata: Metadata = {
+  title: "Payment result",
+  description: "PayPal payment result for a DTGrip license bought from DZGear.",
+  robots: { index: false, follow: true },
+};
+
 
 export default function PaymentSuccess({ searchParams }: { searchParams: Promise<{ token?: string; PayerID?: string }> }) {
   return (

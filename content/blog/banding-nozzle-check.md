@@ -27,3 +27,5 @@ If the nozzle check is perfectly clean but prints still band, the problem is set
 4. Re-check head height and platen flatness
 
 In DTGrip the nozzle check is under the **Printer** tab, and pass count is in **Job settings**. Change one variable at a time and print the same test — shops that change three settings at once never learn which one fixed it.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

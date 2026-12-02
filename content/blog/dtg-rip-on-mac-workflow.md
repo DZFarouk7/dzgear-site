@@ -25,3 +25,5 @@ Most DTG RIP software is Windows-only, which is a real problem for design studio
 5. Run the nozzle check from inside the app, not from System Settings
 
 DTGrip runs the same way on macOS: load the ICC profile for your ink batch, keep the DPI at the value your head expects, and let us check the channel mapping in a $50/hour remote session.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

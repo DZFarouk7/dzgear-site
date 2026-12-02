@@ -17,3 +17,5 @@ Before a job leaves, the print dialog holds the last set of decisions that affec
 **Set copies** is the number of times the job runs, minimum 1. It is not the same as the copies you may have set for the white and colour groups separately; a batch job that printed the wrong number of shirts is normally a mix-up between these two.
 
 Useful habit: read the print dialog before clicking print. It shows exactly which ink limits, which white channels and which profile are live for that job, so you catch a wrong setting before it wastes a garment.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

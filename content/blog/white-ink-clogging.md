@@ -25,3 +25,5 @@ White pigment is titanium dioxide, which is heavier than standard CMYK dye. It s
 4. **Use DTG-specific white ink.** Generic inkjet white is not formulated for textile nozzles.
 
 In DTGrip, run the nozzle check and cleaning cycle from the **Printer tab**, then check the white channel density in the **Color layers** tab. If white prints thin even after cleaning, your pass count is too low for the fabric — dark, textured garments need a heavier underbase than light ones.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

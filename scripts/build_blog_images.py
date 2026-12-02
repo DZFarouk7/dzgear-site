@@ -68,10 +68,9 @@ def motif_svg(kind: str) -> str:
     return f'<rect x="10" y="35" width="240" height="50" rx="8" fill="{PANEL}" stroke="{ACCENT}"/>'
 
 
-def motif_png(d, kind: str, ox: int, oy: int) -> None:
+def motif_png(d, kind: str, ox: int, oy: int, s: float = 0.75) -> None:
     """Same motifs rasterized for the social-preview PNG (no SVG renderer here)."""
     a, g, i_, p, bg = HEX(ACCENT), HEX(GRID), HEX(INK), HEX(PANEL), HEX(BG)
-    s = 0.75
     if kind == "nozzle":
         for n in range(10):
             cx, cy = ox + (10 + n * 26) * s, oy + 60 * s
@@ -154,15 +153,18 @@ def main() -> None:
 
             # PNG social preview: same layout as the SVG, drawn with PIL primitives
             # (no SVG renderer available on this host).
-            FONT = ImageFont.truetype("arialbd.ttf", 24)
-            img = Image.new("RGB", (640, 240), HEX(BG))
+            # social preview at Open Graph size (1200x630)
+            FONT = ImageFont.truetype("arialbd.ttf", 38)
+            SMALL = ImageFont.truetype("arialbd.ttf", 26)
+            img = Image.new("RGB", (1200, 630), HEX(BG))
             d = ImageDraw.Draw(img)
-            d.rectangle([404, 46, 604, 194], fill=HEX(PANEL))
-            d.text((34, 34), "DTGrip · troubleshooting", fill=HEX(ACCENT))
-            for i, line in enumerate(wrap(title, width=30, lines=3)):
-                d.text((34, 58 + i * 32), line, fill=HEX(INK), font=FONT)
-            d.text((34, 206), "dzgear.com", fill=HEX(ACCENT))
-            motif_png(d, MOTIFS[slug], 380, 60)
+            d.rectangle([0, 0, 1200, 8], fill=HEX(ACCENT))
+            d.rectangle([758, 118, 1133, 467], fill=HEX(PANEL))
+            d.text((64, 86), "DTGrip \u00b7 troubleshooting", fill=HEX(ACCENT), font=SMALL)
+            for i, line in enumerate(wrap(title, width=28, lines=3)):
+                d.text((64, 150 + i * 50), line, fill=HEX(INK), font=FONT)
+            d.text((64, 548), "dzgear.com", fill=HEX(ACCENT), font=SMALL)
+            motif_png(d, MOTIFS[slug], 790, 140, s=1.25)
             img.save(PNG_DIR / f"{slug}.png")
             print(f"{slug}: svg + png")
         except ImportError:

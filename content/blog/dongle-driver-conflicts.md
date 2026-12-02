@@ -37,3 +37,5 @@ changed.
 Freeze the working configuration before updating anything: save the print setting, note the profile and
 the channel mapping, and print the same test design. If a change fixes the problem, you know which change
 fixed it — that is the difference between a shop that troubleshoots and a shop that guesses.
+
+**Related:** [supported printers](/supported-printers) · [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)

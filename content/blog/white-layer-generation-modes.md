@@ -24,3 +24,5 @@ Two settings people forget are attached to the same problem:
 - **White layer offset** — pulls the outer edge of the white layer inward, up to 20 pixels per side, so white does not extend past colour. This is the fix for a **white halo** outlining the artwork.
 
 If your print has a white outline around the design, you are not fighting ink — you are fighting the offset setting. If your dark-garment prints look weak, you are in the wrong generation mode, not the wrong ink limit.
+
+**Related:** [features](/features) · [usage guide](/guide) · [remote setup, $50/hour](/remote-setup) · [pricing — $150 license](/pricing)
