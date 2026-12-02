@@ -5,7 +5,7 @@ const CRUMBS = [{ name: "Home", url: "/" }, { name: "Terms", url: "/terms" }];
 
 export const metadata = pageMeta(
   "Terms & License — DTGrip",
-  "DTGrip license terms at DZGear: one-time license, machine transfers, trial limits, support, refunds and warranty.",
+  "DTGrip license terms at DZGear: one-time license, machine transfers, trial limits, the $50/hour remote service, refunds and warranty.",
   "/terms",
 );
 
@@ -35,9 +35,11 @@ export default function Terms() {
 
         <h2 className="mt-5 text-lg font-semibold">Support</h2>
         <p className="mt-2">
-          Support is included with the license at no charge: we work through your printer, channel mapping and
-          profile settings with you during agreed hours. If we cannot make the machine work because of a hardware
-          fault, a clogged head, or a printer the software does not support, we tell you honestly.
+          Email support is included with the license at no charge. Hands-on remote work on your machine —
+          setup, printer mapping, profile, and troubleshooting — is a service billed at $50 per hour, minimum
+          one hour, and only for time actually worked. If we cannot make the machine work because of a hardware
+          fault, a clogged head, or a printer the software does not support, we tell you honestly and do not
+          charge for that hour.
         </p>
 
         <h2 className="mt-5 text-lg font-semibold">Refunds</h2>

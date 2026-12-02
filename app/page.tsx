@@ -50,10 +50,12 @@ export default function Home() {
           <span className="fact">Windows &amp; macOS</span>
           <span className="fact">DTG, DTF, UV</span>
           <span className="fact">Paid by PayPal</span>
+          <span className="fact"><b>$50/hour</b> remote setup &amp; troubleshooting</span>
         </div>
         <div className="cta">
           <Link href="/pricing" className="btn btn-primary">See pricing</Link>
           <Link href="/software-simulator" className="btn">Try the interactive UI</Link>
+          <Link href="/remote-setup" className="btn">Book remote setup</Link>
         </div>
       </section>
 

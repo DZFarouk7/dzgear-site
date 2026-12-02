@@ -47,8 +47,9 @@ export default function Pricing() {
       </div>
 
       <CardGrid>
-        <Card title="Support is included" body="Send us your printer model and the error and we work it with you, on your machine, at no extra charge. No setup fee, no hourly rate, no subscription." />
-        <Card title="What we do not sell" body="No paid trial, no per-day access, no hardware. Ink, heads and main tanks are not covered by a software license." />
+        <Card title="Support is included" body="Email support with your printer model and the error is free with the license, at no charge. No subscription." />
+        <Card title="Hands-on remote service — $50/hour" body="When you want someone working on your machine: setup, printer mapping, profile, and troubleshooting of a machine that prints badly. Minimum 1 hour. See the remote setup page." href="/remote-setup" />
+        <Card title="What we do not sell" body="No subscription and no hardware. Ink, heads and main tanks are not covered by a software license. Hands-on remote work is the $50/hour service, not part of the license price." />
         <Card title="Machine transfers" body="A license runs on one machine at a time. Moving it to a new computer is fine &mdash; tell us and we re-register it." />
       </CardGrid>
     </article>

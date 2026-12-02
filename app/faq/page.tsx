@@ -6,7 +6,7 @@ const CRUMBS = [{ name: "Home", url: "/" }, { name: "FAQ", url: "/faq" }];
 
 export const metadata = pageMeta(
   "FAQ — DTGrip",
-  "DTGrip FAQ: license price, trial, printers supported, white ink control, ICC profiles, Windows and macOS, included support, refunds.",
+  "DTGrip FAQ: license price, remote setup at $50/hour, printers supported, white ink control, ICC profiles, Windows and macOS, free email support, refunds.",
   "/faq",
 );
 
@@ -16,7 +16,7 @@ const FAQS = [
   { q: "Does it work on both Windows and macOS?", a: "Yes. One license covers both. Native builds, not a Windows emulator. Note that macOS network printing must use the raw printing port (9100), and you must pick one color-management layer (macOS or the RIP, not both)." },
   { q: "Is there a trial?", a: "Yes — a limited trial is available through the contact page. It runs a small number of jobs so you can verify your printer is supported and the queue works before paying." },
   { q: "Do I need ICC profiles?", a: "You need the right profile for your specific ink batch and fabric. We supply the base profiles for supported printers, and support includes matching and linearizing the profile on your machine." },
-  { q: "Is setup included in the price?", a: "Yes. Support is included with the $150 license at no extra charge: we install it with you, map the printer, load the right profile, set white channel mapping and pass count, and print a full test before the session closes. No setup fee, no hourly rate." },
+  { q: "Do you set it up for me?", a: "Email support with the license is free. Hands-on work on your machine — install, printer mapping, profile, white channel, troubleshooting a machine that prints badly — is a remote service at $50/hour, minimum one hour, billed only for time actually worked. See /remote-setup." },
   { q: "Can I move my license to another computer?", a: "Yes, between your own machines. Deauthorize the old machine through the contact page and we release the license. Transfers to a different business are not allowed." },
   { q: "Why does my white ink keep clogging?", a: "White pigment is heavier and settles when the printer sits idle. Daily circulation, a nozzle check before every session, and a small end-of-day test print prevent most clogs. See our white ink article in the blog." },
   { q: "What is a waste ink counter and when do I need a reset?", a: "The printer counts ink sent to the waste pad and enters service mode when the counter hits the limit, even if the pad is fine. DTGrip reads status and counters directly over the control channel. Some models require a service key for reset, which is sold separately." },

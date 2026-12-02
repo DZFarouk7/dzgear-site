@@ -5,7 +5,7 @@ const CRUMBS = [{ name: "Home", url: "/" }, { name: "Contact", url: "/contact" }
 
 export const metadata = pageMeta(
   "Contact / DTGrip",
-  "Contact DZGear about DTGrip: licenses, trials, printer support, setup help and troubleshooting. Support is included with the license.",
+  "Contact DZGear about DTGrip: licenses, trials, free email support, booking a $50/hour remote setup or troubleshooting session.",
   "/contact",
 );
 

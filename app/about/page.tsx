@@ -6,7 +6,7 @@ const CRUMBS = [{ name: "Home", url: "/" }, { name: "About", url: "/about" }];
 
 export const metadata = pageMeta(
   "About DZGear",
-  "Who is behind dzgear.com, how the DTGrip license is sold, what included support covers, and how DZGear handles printer problems.",
+  "Who is behind dzgear.com, how the DTGrip license is sold, what free support covers, and what the $50/hour remote setup and troubleshooting service includes.",
   "/about",
 );
 
@@ -22,8 +22,8 @@ export default function AboutPage() {
           <p className="card-body">
             DZGear sells DTGrip, the RIP software DTG shops use to put a print file through a converted
             printer. It is sold as a one-time license — <strong>$150</strong> — for Windows and macOS, with
-            with support included at no extra charge — we work on your machine with you to get the printer,
-            ink channel and colour settings right instead of guessing from a tutorial.
+            with free email support, plus a hands-on remote service at <strong>$50 per hour</strong> when you want
+            someone working on your machine to get the printer, ink channel and colour settings right.
           </p>
         </div>
         <div className="card">
@@ -47,7 +47,7 @@ export default function AboutPage() {
 
       <p className="lead mt-6">
         <Link href="/contact" className="text-primary">Contact</Link> ·{" "}
-        <Link href="/pricing" className="text-primary">Support</Link> ·{" "}
+        <Link href="/remote-setup" className="text-primary">Remote setup</Link> ·{" "}
         <Link href="/pricing" className="text-primary">Pricing</Link> ·{" "}
         <Link href="/blog" className="text-primary">Troubleshooting blog</Link>
       </p>

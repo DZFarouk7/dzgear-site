@@ -12,6 +12,7 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-wrap gap-x-4 sm:justify-end">
           <Link href="/faq" className="nav-link">FAQ</Link>
+          <Link href="/remote-setup" className="nav-link">Remote setup</Link>
           <Link href="/supported-printers" className="nav-link">Supported printers</Link>
           <Link href="/contact" className="nav-link">Contact</Link>
           <Link href="/about" className="nav-link">About</Link>

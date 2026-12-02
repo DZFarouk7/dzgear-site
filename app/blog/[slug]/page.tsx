@@ -51,7 +51,8 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
 
       <p className="article mt-6 border-t border-border pt-4 text-sm text-muted-foreground">
         Need this checked on your machine? Send the printer model, ink and fabric through the{" "}
-        <Link href="/contact" className="text-primary">contact page</Link> — support is included with the license, no setup fee.
+        <Link href="/contact" className="text-primary">contact page</Link>, or book a hands-on remote session at{" "}
+        <Link href="/remote-setup" className="text-primary">$50/hour</Link> (free email support stays included with the license).
       </p>
 
       {related.length > 0 && (
