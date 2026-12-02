@@ -43,7 +43,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <p className="mt-2 flex flex-wrap justify-center gap-1">{post.tags.map((t) => <span key={t} className="chip">{t}</span>)}</p>
       </header>
 
-      <img src={`/opengraph/${post.slug}.png`} alt={`${post.title} — DTGrip troubleshooting diagram`} width="1200" height="630" className="mt-5 rounded-lg border border-border" />
+      <img src={`/opengraph/${post.slug}.png`} alt={`${post.title} — DTGrip troubleshooting photo`} width="1200" height="630" className="mt-5 rounded-lg border border-border" />
 
       <p className="mt-3 text-sm text-muted-foreground">Written by <Link href="/about" className="text-primary">DZGear</Link> &mdash; DTGrip reseller and support service. Posted {post.date}.</p>
 

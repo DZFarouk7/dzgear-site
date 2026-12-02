@@ -21,7 +21,7 @@ export default function Blog() {
       <div className="card-grid mt-5">
         {posts.map((post) => (
           <Link key={post.slug} href={`/blog/${post.slug}`} className="card">
-            <img src={`/opengraph/${post.slug}.png`} alt={`${post.title} — DTGrip troubleshooting diagram`} width="1200" height="630" loading="lazy" className="mb-3 rounded-md border border-border" />
+            <img src={`/opengraph/${post.slug}.png`} alt={`${post.title} — DTGrip troubleshooting photo`} width="1200" height="630" loading="lazy" className="mb-3 rounded-md border border-border" />
             <p className="card-title">{post.title}</p>
             <p className="card-body">{post.excerpt}</p>
             <p className="mt-3 flex flex-wrap gap-1">{post.tags.map((t) => <span key={t} className="chip">{t}</span>)}</p>

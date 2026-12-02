@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Breadcrumb, JsonLd, BASE, DEFAULT_OG, pageMeta } from "@/components/seo";
-import { CardGrid, Card } from "@/components/ui";
+import { Breadcrumb, JsonLd, BASE, pageMeta } from "@/components/seo";
+import { Card } from "@/components/ui";
+import { Reveal } from "@/components/reveal";
+import { PhotoSlider } from "@/components/photo-slider";
 
 export const metadata = pageMeta(
   "DTGrip DTG & DTF RIP Software",
@@ -14,6 +16,7 @@ const APP = {
   name: "DTGrip",
   applicationCategory: "DesignTool",
   operatingSystem: "Windows, macOS",
+  image: `${BASE}/site/hero.png`,
   offers: {
     "@type": "Offer",
     price: "150",
@@ -39,6 +42,10 @@ export default function Home() {
       <Breadcrumb items={[{ name: "Home", url: "/" }]} />
       <JsonLd data={APP} />
 
+      <figure className="hero-photo mt-4">
+        <img src="/site/hero.png" alt="DTG printer printing on the DZGear workbench" width={1200} height={685} />
+      </figure>
+
       <section className="hero mt-4">
         <p className="eyebrow">DTGrip &mdash; DTG &amp; DTF RIP</p>
         <h1 className="mt-2 font-bold">RIP that gives you control over ink, not just the file</h1>
@@ -60,23 +67,41 @@ export default function Home() {
         </div>
       </section>
 
-      <CardGrid>
-        {FEATURES.map((f) => <Card key={f.t} title={f.t} body={f.b} href={f.h} />)}
-      </CardGrid>
+      <Reveal className="mt-5">
+        <section>
+          <p className="eyebrow">Shop floor</p>
+          <h2 className="mt-2 font-bold">What the problems look like in practice</h2>
+          <PhotoSlider />
+          <p className="mt-3 text-center" style={{ fontSize: "0.8rem", color: "hsl(var(--muted-foreground))" }}>
+            Illustrative shop imagery, not photos of a customer machine. Each caption links to the post that
+            covers that failure.
+          </p>
+        </section>
+      </Reveal>
 
-      <section className="card mt-5">
-        <p className="card-title">Why shops need a RIP</p>
-        <p className="card-body">
-          A printer driver cannot hold a raster it has to rasterize itself. DTGrip converts EPS, PS, PDF,
-          TIFF, BMP, JPG, PNG and PSD into the exact ink data your machine receives, per channel, at the DPI
-          you picked. That is where banding, missing white and colour drift usually get fixed.
-        </p>
-        <p className="card-body mt-2">
-          <Link href="/blog" className="text-primary">Read the troubleshooting blog</Link> &mdash; white ink clogs,
-          banding, command errors, waste counter overflow, ICC mismatches, oversized files, driver conflicts,
-          settings saved per machine.
-        </p>
-      </section>
+      <div className="card-grid mt-5">
+        {FEATURES.map((f, i) => (
+          <Reveal key={f.t} delay={i * 60}>
+            <Card title={f.t} body={f.b} href={f.h} />
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal className="mt-5">
+        <section className="card">
+          <p className="card-title">Why shops need a RIP</p>
+          <p className="card-body">
+            A printer driver cannot hold a raster it has to rasterize itself. DTGrip converts EPS, PS, PDF,
+            TIFF, BMP, JPG, PNG and PSD into the exact ink data your machine receives, per channel, at the DPI
+            you picked. That is where banding, missing white and colour drift usually get fixed.
+          </p>
+          <p className="card-body mt-2">
+            <Link href="/blog" className="text-primary">Read the troubleshooting blog</Link> &mdash; white ink clogs,
+            banding, command errors, waste counter overflow, ICC mismatches, oversized files, driver conflicts,
+            settings saved per machine.
+          </p>
+        </section>
+      </Reveal>
     </article>
   );
 }
