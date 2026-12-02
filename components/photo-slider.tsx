@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { PHOTOS } from "@/lib/photo-credits";
 
-type Slide = { src: string; caption: string; href?: string };
+type Slide = { src: string; caption: string; href?: string; real?: boolean };
 
-const SLIDES: Slide[] = [
+const SLIDES_GEN: Slide[] = [
   { src: "/site/p-head.png", caption: "Print head and dampers — where white ink clogs start", href: "/blog/white-ink-clogging" },
   { src: "/site/p-film.png", caption: "Film on the bed before the white layer", href: "/blog/white-layer-generation-modes" },
   { src: "/site/p-press.png", caption: "Heat press — print order and drying time decide the cure", href: "/blog/print-order-and-drying-time" },
@@ -12,7 +13,17 @@ const SLIDES: Slide[] = [
   { src: "/site/p-desk.png", caption: "RIP workstation — oversized files hang the rasterizer", href: "/blog/oversized-image-files-crash" },
   { src: "/site/p-queue.png", caption: "Jobs stuck in the queue: driver and port check", href: "/blog/jobs-failing-to-send" },
   { src: "/site/p-waste.png", caption: "Waste pad saturated — counter overflow stops the run", href: "/blog/waste-ink-counter-overflow" },
+  { src: "/site/p-waste.png", caption: "Waste pad saturated — counter overflow stops the run", href: "/blog/waste-ink-counter-overflow" },
 ];
+
+const REAL = PHOTOS.filter((p) => p.usedFor).map((p) => ({
+  src: p.file,
+  caption: `Real photo: ${p.author}, ${p.license} — ${p.desc || p.title.replace("File:", "")}`,
+  href: `/blog/${p.usedFor}`,
+  real: true,
+}));
+
+const SLIDES = [...REAL, ...SLIDES_GEN];
 
 export function PhotoSlider() {
   const [i, setI] = useState(0);
@@ -47,6 +58,7 @@ export function PhotoSlider() {
           <figure key={s.src} className={"slide" + (idx === i ? " active" : "")} aria-hidden={idx !== i}>
             <img src={s.src} alt={s.caption} width={1200} height={632} loading="lazy" />
             <figcaption>
+              {s.real && <span className="chip" style={{ marginRight: "0.5rem" }}>real photo</span>}
               {s.href ? <Link href={s.href}>{s.caption}</Link> : <span>{s.caption}</span>}
             </figcaption>
           </figure>

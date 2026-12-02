@@ -4,12 +4,14 @@ import Link from "next/link";
 import Markdown from "react-markdown";
 import { getPosts } from "@/lib/content";
 import { Breadcrumb, JsonLd, BASE, pageMeta } from "@/components/seo";
+import { photoFor } from "@/lib/photo-credits";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const post = getPosts().find((p) => p.slug === slug);
   if (!post) return {};
-  return pageMeta(post.title, post.excerpt, `/blog/${post.slug}`, `/opengraph/${post.slug}.png`, "article");
+  const real = photoFor(slug);
+  return pageMeta(post.title, post.excerpt, `/blog/${post.slug}`, real ? real.file : `/opengraph/${post.slug}.png`, "article");
 }
 
 export default async function BlogPost({ params }: { params: Promise<{ slug: string }> }) {
@@ -18,6 +20,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
   const post = posts.find((p) => p.slug === slug);
   if (!post) notFound();
 
+  const real = photoFor(post.slug);
   const related = posts.filter((p) => p.slug !== post.slug).slice(0, 4);
   const crumbs = [{ name: "Home", url: "/" }, { name: "Blog", url: "/blog" }, { name: post.title, url: `/blog/${post.slug}` }];
 
@@ -29,7 +32,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         "@type": "BlogPosting",
         headline: post.title,
         description: post.excerpt,
-        image: `${BASE}/opengraph/${post.slug}.png`,
+        image: `${BASE}${real ? real.file : `/opengraph/${post.slug}.png`}`,
         datePublished: post.date,
         author: { "@type": "Organization", name: "DZGear" },
         publisher: { "@type": "Organization", name: "DZGear", url: BASE },
@@ -43,7 +46,14 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
         <p className="mt-2 flex flex-wrap justify-center gap-1">{post.tags.map((t) => <span key={t} className="chip">{t}</span>)}</p>
       </header>
 
-      <img src={`/opengraph/${post.slug}.png`} alt={`${post.title} — DTGrip troubleshooting photo`} width="1200" height="630" className="mt-5 rounded-lg border border-border" />
+      <img src={real ? real.file : `/opengraph/${post.slug}.png`} alt={real ? `${post.title} — photo: ${real.author}, ${real.license}` : `${post.title} — DTGrip troubleshooting photo`} width="1200" height="630" className="mt-5 rounded-lg border border-border" />
+      {real && (
+        <p className="mt-2 text-center text-sm text-muted-foreground">
+          Photo:{" "}
+          <a href={real.source} className="text-primary" rel="noopener noreferrer">{real.author}</a> &mdash; {real.license} (Wikimedia Commons),
+          used for the {post.tags[0] || "blog"} post. <Link href="/image-credits" className="text-primary">Image credits</Link>.
+        </p>
+      )}
 
       <p className="mt-3 text-sm text-muted-foreground">Written by <Link href="/about" className="text-primary">DZGear</Link> &mdash; DTGrip reseller and support service. Posted {post.date}.</p>
 

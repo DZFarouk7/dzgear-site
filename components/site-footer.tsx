@@ -15,6 +15,7 @@ export function SiteFooter() {
           <Link href="/remote-setup" className="nav-link">Remote setup</Link>
           <Link href="/supported-printers" className="nav-link">Supported printers</Link>
           <Link href="/reviews" className="nav-link">Reviews</Link>
+          <Link href="/image-credits" className="nav-link">Image credits</Link>
           <Link href="/contact" className="nav-link">Contact</Link>
           <Link href="/about" className="nav-link">About</Link>
           <Link href="/privacy" className="nav-link">Privacy</Link>
