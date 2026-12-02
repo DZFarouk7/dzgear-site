@@ -30,6 +30,7 @@ const FEATURES = [
   { t: "Printer diagnostics", b: "Nozzle check, head cleaning, status read and waste-ink counter, from inside the RIP.", h: "/guide" },
   { t: "Layout and repeat", b: "Print area, placement, pattern repeat for panels and rolls, cm rulers.", h: "/features" },
   { t: "Troubleshooting that works", b: "Real failure paths: clogs, command errors, driver conflicts, oversized files.", h: "/blog" },
+  { t: "Real order reviews", b: "5-star average across 5 setup orders, copied as written.", h: "/reviews" },
 ];
 
 export default function Home() {

@@ -22,6 +22,11 @@ const OFFER = {
     priceCurrency: "USD",
     availability: "https://schema.org/InStock",
     paymentAccepted: "PayPal",
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: "5",
+      reviewCount: "5",
+    },
     url: `${BASE}/pricing`,
     seller: { "@type": "Organization", name: "DZGear" },
   },
@@ -50,6 +55,7 @@ export default function Pricing() {
         <Card title="Support is included" body="Email support with your printer model and the error is free with the license, at no charge. No subscription." />
         <Card title="Hands-on remote service — $50/hour" body="When you want someone working on your machine: setup, printer mapping, profile, and troubleshooting of a machine that prints badly. Minimum 1 hour. See the remote setup page." href="/remote-setup" />
         <Card title="What we do not sell" body="No subscription and no hardware. Ink, heads and main tanks are not covered by a software license. Hands-on remote work is the $50/hour service, not part of the license price." />
+        <Card title="Real order reviews" body="5 orders reviewed, 5-star average, copied as written. See the reviews page." href="/reviews" />
         <Card title="Machine transfers" body="A license runs on one machine at a time. Moving it to a new computer is fine &mdash; tell us and we re-register it." />
       </CardGrid>
     </article>

@@ -6,6 +6,7 @@ const NAV = [
   { href: "/guide", label: "Guide" },
   { href: "/blog", label: "Blog" },
   { href: "/remote-setup", label: "Remote setup" },
+  { href: "/reviews", label: "Reviews" },
   { href: "/pricing", label: "Pricing" },
   { href: "/contact", label: "Contact" },
 ];

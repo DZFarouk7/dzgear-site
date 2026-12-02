@@ -73,7 +73,7 @@ export default function RemoteSetup() {
           If we cannot make your printer work during the session, you do not pay for that hour &mdash; we tell you
           what is broken instead of guessing at settings.
         </p>
-        <p className="mt-3"><Link href="/contact?subject=Remote%20setup%20session%20%28%2450%2Fhour%29" className="btn btn-primary">Book a session</Link></p>
+        <p className="mt-3"><Link href="/contact?subject=Remote%20setup%20session%20%28%2450%2Fhour%29" className="btn btn-primary">Book a session</Link>{" "}<Link href="/reviews" className="btn">Read the reviews</Link></p>
       </div>
 
       <p className="lead mt-6 text-center">
