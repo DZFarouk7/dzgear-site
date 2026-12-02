@@ -56,10 +56,12 @@ export default function ImageCredits() {
         ))}
       </div>
 
-      <p className="lead mt-6 text-center">
-        Machine-specific photos of ET-8550, XP-15000, R1900/R2880 and the SureColor range are not openly
-        licensed, so those pages show model names only. Customer photos with permission are welcome &mdash;{" "}
-        <Link href="/contact" className="text-primary">send one</Link>.
+      <h2 className="mt-6 text-center text-lg font-semibold">Model photos on the supported-printers page</h2>
+      <p className="lead mt-2 text-center">
+        The model photos there are manufacturer product images taken from the DTGRIP supported-printers listing,
+        used to identify each machine. Not open-license photos, and not pictures of a customer machine. Customer
+        photos with permission are welcome &mdash; <Link href="/contact" className="text-primary">send one</Link> and
+        we will credit it.
       </p>
     </article>
   );
