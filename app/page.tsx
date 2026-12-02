@@ -49,6 +49,7 @@ export default function Home() {
           <span className="fact"><b>$150</b> one-time license</span>
           <span className="fact">Windows &amp; macOS</span>
           <span className="fact">DTG, DTF, UV</span>
+          <span className="fact">Paid by PayPal</span>
         </div>
         <div className="cta">
           <Link href="/pricing" className="btn btn-primary">See pricing</Link>

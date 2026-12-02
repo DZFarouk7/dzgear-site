@@ -1,31 +1,55 @@
-import { Breadcrumb } from "@/components/seo";
-import { Card, CardGrid, Btn } from "@/components/ui";
+import { Breadcrumb, JsonLd, pageMeta, BASE } from "@/components/seo";
+import { Card, CardGrid } from "@/components/ui";
+import { PayPalButton } from "@/components/paypal-button";
 
-export const metadata = {
-  title: "Pricing — DTGrip license ($150)",
-  description: "DTGrip license pricing at DZGear: $150 one-time for Windows and macOS, with printer support included. No setup or subscription fees.",
+const CRUMBS = [{ name: "Home", url: "/" }, { name: "Pricing", url: "/pricing" }];
+
+export const metadata = pageMeta(
+  "DTGrip license price — $150 (PayPal)",
+  "DTGrip RIP license: $150 one-time for Windows and macOS, paid by PayPal, with printer support included. No setup fee, no subscription, no per-day access.",
+  "/pricing",
+);
+
+const OFFER = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "DTGrip license (DZGear)",
+  description: "One-time DTGrip RIP software license for one machine, Windows and macOS, paid through PayPal. Support included.",
+  brand: { "@type": "Organization", name: "DZGear" },
+  offers: {
+    "@type": "Offer",
+    price: "150",
+    priceCurrency: "USD",
+    availability: "https://schema.org/InStock",
+    paymentAccepted: "PayPal",
+    url: `${BASE}/pricing`,
+    seller: { "@type": "Organization", name: "DZGear" },
+  },
 };
 
 export default function Pricing() {
   return (
     <article>
-      <Breadcrumb items={[{ name: "Home", url: "/" }, { name: "Pricing", url: "/pricing" }]} />
+      <Breadcrumb items={CRUMBS} />
+      <JsonLd data={OFFER} />
+
+      <header className="page-head mt-3">
+        <p className="eyebrow">Pricing</p>
+        <h1 className="mt-2 font-bold">DTGrip license &mdash; $150</h1>
+        <p className="lead mt-2">
+          One-time payment for one machine, Windows and macOS, paid through PayPal. Support from DZGear is
+          included with it: printer mapping, profile, white channel and a full test print with you.
+        </p>
+      </header>
 
       <div className="card mt-5">
-        <p className="card-title">DTGrip license &mdash; $150</p>
-        <p className="card-body">
-          One-time payment for one machine. Windows and macOS. Includes support from DZGear, the full feature
-          set (ink limits, colour curves, white settings, layout, profiles) and the version you install.
-        </p>
-        <div className="mt-4">
-          <Btn href="/contact?subject=DTGrip%20license" primary>Get the license</Btn>
-        </div>
+        <PayPalButton />
       </div>
 
       <CardGrid>
         <Card title="Support is included" body="Send us your printer model and the error and we work it with you, on your machine, at no extra charge. No setup fee, no hourly rate, no subscription." />
         <Card title="What we do not sell" body="No paid trial, no per-day access, no hardware. Ink, heads and main tanks are not covered by a software license." />
-        <Card title="Machine transfers" body="A license runs on one machine at a time. Moving it to a new computer is fine — tell us and we re-register it." />
+        <Card title="Machine transfers" body="A license runs on one machine at a time. Moving it to a new computer is fine &mdash; tell us and we re-register it." />
       </CardGrid>
     </article>
   );
