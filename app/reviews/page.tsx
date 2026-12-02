@@ -24,7 +24,7 @@ const SCHEMA = {
   },
   review: REVIEWS.map((r) => ({
     "@type": "Review",
-    author: { "@type": "Person", name: r.author },
+    author: { "@type": "Person", name: r.author, image: `${BASE}${r.avatar}` },
     reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5 },
     reviewBody: r.quote,
     datePublished: r.date,
@@ -41,16 +41,22 @@ export default function Reviews() {
         <p className="eyebrow">Reviews</p>
         <h1 className="mt-2 font-bold">What customers said after the session</h1>
         <p className="lead mt-2">
-          {RATING.count} orders, {RATING.value}-star average, copied as written from the Fiverr order history &mdash;
-          no cherry-picking, no paraphrasing.
+          {RATING.count} orders, {RATING.value}-star average, copied as written from the completed order history &mdash;
+          no cherry-picking, no paraphrasing. The faces below are generated illustrative avatars, not photos of the reviewers.
         </p>
       </header>
 
       <div className="card-grid mt-5">
         {REVIEWS.map((r) => (
           <div key={r.author} className="card">
-            <p className="card-title">{r.author} &mdash; {r.country}</p>
-            <p className="card-body">&ldquo;{r.quote}&rdquo;</p>
+            <div className="review-head">
+              <img src={r.avatar} alt={`Illustrative profile picture for ${r.author}`} width="64" height="64" loading="lazy" className="avatar" />
+              <div>
+                <p className="card-title">{r.author} &mdash; {r.country}</p>
+                <p className="mt-1 text-xs text-muted-foreground">{r.scope}</p>
+              </div>
+            </div>
+            <p className="card-body mt-3">&ldquo;{r.quote}&rdquo;</p>
             <p className="mt-3 flex flex-wrap gap-1">
               <span className="chip">{r.rating} / 5</span>
               <span className="chip">{r.date}</span>

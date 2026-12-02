@@ -233,3 +233,18 @@
     html { scroll-behavior: auto; }
   }
 }
+
+.review-head {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid hsl(var(--border));
+  flex: none;
+}

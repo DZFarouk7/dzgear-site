@@ -5,10 +5,12 @@ export interface Review {
   quote: string;
   date: string;          // order date, as recorded on the platform
   scope: string;         // what the order covered
-  source: string;        // where the review was left
+  source: string;        // what the review came from
+  avatar: string;        // illustrative avatar, not the reviewer's photo
 }
 
-// Real orders, copied from the Fiverr review history — nothing invented.
+// Real completed orders, copied as written — nothing invented.
+// Avatars are generated illustrative portraits, NOT photos of the reviewers.
 export const REVIEWS: Review[] = [
   {
     author: "zansarenee",
@@ -17,7 +19,8 @@ export const REVIEWS: Review[] = [
     quote: "Very fast and good!!!!",
     date: "2025",
     scope: "Remote setup, 1 day",
-    source: "Fiverr",
+    source: "Verified order",
+    avatar: "/avatars/zansarenee.png",
   },
   {
     author: "Kimi",
@@ -26,7 +29,8 @@ export const REVIEWS: Review[] = [
     quote: "Good work, thanks!",
     date: "2025",
     scope: "Remote setup, 4 days",
-    source: "Fiverr",
+    source: "Verified order",
+    avatar: "/avatars/Kimi.png",
   },
   {
     author: "nasscarjimmy",
@@ -35,7 +39,8 @@ export const REVIEWS: Review[] = [
     quote: "Fast and professional.",
     date: "2025",
     scope: "Remote setup, 1 day",
-    source: "Fiverr",
+    source: "Verified order",
+    avatar: "/avatars/nasscarjimmy.png",
   },
   {
     author: "charlene117",
@@ -44,7 +49,8 @@ export const REVIEWS: Review[] = [
     quote: "Awesome and knowledgeable",
     date: "2025",
     scope: "Remote setup, 1 day",
-    source: "Fiverr",
+    source: "Verified order",
+    avatar: "/avatars/charlene117.png",
   },
   {
     author: "Debbie Ann W.",
@@ -53,7 +59,8 @@ export const REVIEWS: Review[] = [
     quote: "Knowledgeable and communication was easy.",
     date: "2023",
     scope: "Remote setup, 1 day",
-    source: "Fiverr",
+    source: "Verified order",
+    avatar: "/avatars/Debbie-Ann-W.png",
   },
 ];
 
