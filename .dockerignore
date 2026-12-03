@@ -1,0 +1,11 @@
+node_modules
+.next
+.open-next
+.git
+.env.local
+.env
+data
+research
+scratch
+*.log
+*.html
